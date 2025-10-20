@@ -46,8 +46,8 @@
 複製此專案至您的本機電腦。
 
 ```bash
-git clone [您的專案 Git Repo URL]
-cd [專案資料夾名稱]
+git clone https://github.com/WuReallyLeft/Stock_Market_Analysis_System.git
+cd Stock_Market_Analysis_System
 ```
 
 **Step 2: 設定環境變數**
