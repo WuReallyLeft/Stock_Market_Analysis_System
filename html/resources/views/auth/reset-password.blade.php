@@ -1,0 +1,39 @@
+<x-guest-layout>
+    <form method="POST" action="{{ route('password.store') }}">
+        @csrf
+
+        <!-- Password Reset Token -->
+        <input type="hidden" name="token" value="{{ $request->route('token') }}">
+
+        <!-- Email Address -->
+        <div>
+            <x-input-label for="email" :value="__('電子郵件')" class="text-gray-300" />
+            <x-text-input id="email" class="block mt-1 w-full bg-gray-900 text-gray-300 border-gray-600" type="email" name="email" :value="old('email', $request->email)" required autofocus autocomplete="username" />
+            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        </div>
+
+        <!-- Password -->
+        <div class="mt-4">
+            <x-input-label for="password" :value="__('密碼')" class="text-gray-300" />
+            <x-text-input id="password" class="block mt-1 w-full bg-gray-900 text-gray-300 border-gray-600" type="password" name="password" required autocomplete="new-password" />
+            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="mt-4">
+            <x-input-label for="password_confirmation" :value="__('確認密碼')" class="text-gray-300" />
+
+            <x-text-input id="password_confirmation" class="block mt-1 w-full bg-gray-900 text-gray-300 border-gray-600"
+                                type="password"
+                                name="password_confirmation" required autocomplete="new-password" />
+
+            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+        </div>
+
+        <div class="flex items-center justify-end mt-4">
+            <x-primary-button>
+                {{ __('重設密碼') }}
+            </x-primary-button>
+        </div>
+    </form>
+</x-guest-layout>
